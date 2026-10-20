@@ -15,6 +15,7 @@ const settings = {
       "DE",
       "AT",
       "CH",
+      "CHDE",
       "NL",
       "FR",
       "CHFR",

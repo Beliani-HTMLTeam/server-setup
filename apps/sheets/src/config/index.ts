@@ -7,6 +7,9 @@ const settings = {
   // how often worker should check for expired entries in seconds
   workerInterval: 600, // 10 minutes
 
+  // how many days before New Year the next year's dynamic spreadsheet starts being prewarmed / recached
+  nextYearLeadDays: 31,
+
   headers: {
     // allowed headers, skip stuff like " ", weird spreadsheet artifacts etc
     allowed: [

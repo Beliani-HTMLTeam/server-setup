@@ -2,6 +2,7 @@ import cache from './Cache'
 import { Sheet } from '../utils/Sheet'
 import settings from '../config'
 import { Hermes } from '../utils/Logger'
+import { getActiveYears } from '../utils/activeYears'
 
 const TICK_TIMEOUT_MS = 10 * 60 * 1000 // 10 minutes
 
@@ -48,18 +49,18 @@ class CacheRefresher {
         Hermes.error(` > ✖ Failed to mass-refresh globalTranslations:`, err)
       }
 
-      // recache the current year newsletter translations
-      try {
-        const currentYear = new Date().getFullYear().toString()
-        
-				Hermes.info(` > - Mass-refreshing all newsletter translations for year: ${currentYear}`)
-        
-				const dynamicSheet = new Sheet('newsletterTranslations', currentYear)
-        await dynamicSheet.recache('everything')
-        
-				Hermes.info(` > ✔ Year ${currentYear} refreshed successfully.`)
-      } catch (err) {
-        Hermes.error(` > ✖ Failed to mass-refresh year:`, err)
+      // recache the current year newsletter translations (+ next year shortly before New Year)
+      for (const year of getActiveYears()) {
+        try {
+          Hermes.info(` > - Mass-refreshing all newsletter translations for year: ${year}`)
+
+          const dynamicSheet = new Sheet('newsletterTranslations', year)
+          await dynamicSheet.recache('everything')
+
+          Hermes.info(` > ✔ Year ${year} refreshed successfully.`)
+        } catch (err) {
+          Hermes.error(` > ✖ Failed to mass-refresh year ${year}:`, err)
+        }
       }
     }
 
